@@ -43,6 +43,15 @@ const AppRoutes = () => {
         } 
       />
 
+      <Route 
+        path="/dashboard" 
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } 
+      />
+
       {/* 404 Not Found */}
       <Route path="*" element={<NotFound />} />
     </Routes>

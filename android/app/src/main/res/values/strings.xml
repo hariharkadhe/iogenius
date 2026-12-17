@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">IOGENIUS</string>
+    <string name="title_activity_main">IOGENIUS</string>
+    <string name="package_name">com.iogenius.app</string>
+    <string name="custom_url_scheme">com.iogenius.app</string>
+</resources>

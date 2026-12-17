@@ -43,12 +43,19 @@ body.light-mode {
   padding: 0;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Base Styles */
@@ -114,7 +121,7 @@ a {
   border-color: var(--primary) !important;
 }
 
-/* Input Fields (Sleeker, higher contrast) */
+/* Input Fields */
 .input-field {
   background: rgba(15, 23, 42, 0.5);
   border: 1px solid var(--border-color);
@@ -124,12 +131,21 @@ a {
   font-family: var(--font-sans);
   outline: none;
   transition: all 0.2s ease;
+  width: 100%;
+}
+
+body.light-mode .input-field {
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .input-field:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
   background: rgba(15, 23, 42, 0.8);
+}
+
+body.light-mode .input-field:focus {
+  background: #ffffff;
 }
 
 /* Buttons */
@@ -192,13 +208,14 @@ a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 0.85rem;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 0.875rem;
+  font-size: 0.825rem;
   font-weight: 600;
   outline: none;
+  white-space: nowrap;
 }
 .btn-debug-toggle.off {
   background: rgba(255,255,255,0.05);
@@ -215,12 +232,142 @@ a {
   border: 1px solid rgba(239, 68, 68, 0.5);
   box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
 }
-.btn-debug-toggle.on:hover {
-  background: rgba(239, 68, 68, 0.25);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+
+/* Responsive Layout Helpers */
+.landing-nav {
+  padding: 1.15rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.landing-hero-title {
+  font-size: clamp(2.15rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+  letter-spacing: -1px;
 }
 
-/* Custom Scrollbar for better UI */
+.workspace-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.workspace-header {
+  min-height: 60px;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(15, 23, 42, 0.95);
+  z-index: 50;
+}
+.workspace-mobile-tabs {
+  display: none;
+}
+.workspace-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.workspace-chat-pane {
+  width: 35%;
+  min-width: 360px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  background: rgba(15, 23, 42, 0.6);
+}
+.workspace-output-pane {
+  width: 65%;
+  background: var(--bg-main);
+  overflow-y: auto;
+  position: relative;
+}
+.workspace-output-inner {
+  padding: 2.5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 640px;
+  width: 100%;
+}
+.flasher-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .landing-nav {
+    padding: 0.9rem 1.25rem;
+  }
+  .workspace-header {
+    padding: 0.6rem 1rem;
+  }
+  .workspace-user-label {
+    display: none !important;
+  }
+  .workspace-mobile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .workspace-main {
+    flex-direction: column;
+  }
+  .workspace-chat-pane,
+  .workspace-output-pane {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border-right: none;
+  }
+  .workspace-pane-hidden-mobile {
+    display: none !important;
+  }
+  .workspace-output-inner {
+    padding: 1.25rem 1rem 3rem 1rem;
+  }
+  .two-col-grid,
+  .starter-grid {
+    grid-template-columns: 1fr;
+  }
+  .flasher-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  .dashboard-card {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .dashboard-card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
